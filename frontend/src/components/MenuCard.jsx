@@ -1,0 +1,5 @@
+import {ArrowUpRight} from 'lucide-react'
+import {Link} from 'react-router-dom'
+import {discount,money,imageUrl} from '../lib/api'
+export function FoodImage({item,...props}){return <img {...props} src={imageUrl(item.image)} alt={item.name} loading={props.loading||'lazy'} onError={e=>{e.currentTarget.onerror=null;const fallback=`/${item.category}.svg`;if(!e.currentTarget.src.endsWith(fallback))e.currentTarget.src=fallback}}/>}
+export default function MenuCard({item}){return <article className="food-card reveal"><Link to={`/menu/${item._id}`} className="food-image"><FoodImage item={item}/><div className="food-badges">{item.isNew&&<span className="new-badge">JUST IN</span>}{discount(item)>0&&<span className="sale-badge">{discount(item)}% OFF</span>}</div><span className="food-arrow"><ArrowUpRight size={19}/></span></Link><div className="food-info"><span className="eyebrow category-label">{item.category}</span><h3><Link to={`/menu/${item._id}`}>{item.name}</Link></h3><p>{item.description}</p><div className="price-row"><strong>{money(item.offerPrice??item.price)}</strong>{item.offerPrice!=null&&<del>{money(item.price)}</del>}</div></div></article>}

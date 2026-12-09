@@ -1,0 +1,3 @@
+import {useEffect,useState} from 'react'
+import {api} from './api'
+export function useMenu(query=''){const [items,setItems]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState(''),[retry,setRetry]=useState(0);useEffect(()=>{const controller=new AbortController();setLoading(true);setError('');api('/menu'+(query?'?'+query:''),{signal:controller.signal}).then(data=>{setItems(data.items)}).catch(e=>{if(e.name!=='AbortError')setError(e.message)}).finally(()=>{if(!controller.signal.aborted)setLoading(false)});return()=>controller.abort()},[query,retry]);return {items,loading,error,retry:()=>setRetry(n=>n+1)}}
